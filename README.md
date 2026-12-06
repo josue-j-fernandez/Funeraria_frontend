@@ -106,22 +106,36 @@ mediante una API REST.
 
 ### Frontend
 
-- React
-- TypeScript
-- Vite
-- Tailwind CSS
-- Axios
-- React Router
+| Tecnología | Versión | Finalidad |
+|---|---|---|
+| React | 19.3.1 | Desarrollo de interfaces |
+| React DOM | 19.3.1 | Renderizado de componentes |
+| TypeScript | 5.9.3 | Desarrollo con tipado estático |
+| Vite | 8.4.1 | Desarrollo y compilación |
+| Vite React Plugin | 6.3.1 | Integración de React con Vite |
+| Tailwind CSS | 4.3.5 | Estilos y diseño de interfaces |
+| React Router DOM | 7.18.7 | Navegación y gestión de rutas |
+| Axios | 1.22.0 | Comunicación con la API REST |
+| Lucide React | 1.88.0 | Iconografía |
+| ESLint | 10.16.0 | Análisis estático de código |
+| TypeScript ESLint | 8.74.0 | Reglas de análisis para TypeScript |
 
 ### Backend
 
-- Node.js
-- TypeScript
-- Express
-- Prisma ORM
-- PostgreSQL
-- JWT
-- bcrypt
+- Node.js 22.19.0.
+- TypeScript 5.9.3.
+- Express 5.3.0.
+- Prisma ORM 7.10.1.
+- PostgreSQL 18.6.
+- JWT para autenticación.
+- bcrypt para el procesamiento seguro de contraseñas.
+
+### Entorno de desarrollo
+
+- Node.js 22.19.0.
+- npm 10.9.3.
+- Git para el control de versiones.
+- GitHub para el almacenamiento de los repositorios.
 
 ## Escenario de uso previsto
 
@@ -186,41 +200,115 @@ de calidad establecidos en ISO/IEC 25010:2023.
 
 ### Requisitos
 
-- Node.js y npm.
+- Node.js 22.19.0.
+- npm 10.9.3.
 - Git.
-- Backend configurado, si se utilizan funciones
-  que requieren comunicación con el servidor.
+- Backend del sistema configurado y en ejecución.
+- PostgreSQL configurado desde el repositorio del backend.
 
-### Clonar el repositorio
+### 1. Clonar el repositorio
 
 ```bash
-git clone https://github.com/josue-j-fernandez/Funeraria_frontend.git
+git clone -b actualizacion https://github.com/josue-j-fernandez/Funeraria_frontend.git
 cd Funeraria_frontend
 ```
 
-### Instalar dependencias
+La rama `actualizacion` contiene la versión modernizada del proyecto.
+
+### 2. Instalar dependencias
 
 ```bash
-npm install
+npm ci
 ```
 
-### Ejecutar el frontend
+Este comando permite reproducir las versiones de las
+dependencias registradas en `package-lock.json`.
+
+### 3. Configurar las variables de entorno
+
+En Windows PowerShell:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+En Linux o macOS:
+
+```bash
+cp .env.example .env
+```
+
+El archivo `.env` debe contener la dirección base
+de la API REST del backend:
+
+```dotenv
+VITE_API_URL=http://localhost:5000
+```
+
+El archivo `.env` se encuentra excluido del control
+de versiones mediante `.gitignore`.
+
+Las variables con prefijo `VITE_` son accesibles
+desde la aplicación cliente, por lo que no deben
+contener contraseñas, secretos JWT ni credenciales
+de bases de datos.
+
+### 4. Ejecutar el backend
+
+Configurar e iniciar el backend siguiendo las
+instrucciones de su repositorio correspondiente.
+
+Dirección local prevista:
+
+http://localhost:5000
+
+### 5. Ejecutar el frontend
 
 ```bash
 npm run dev
 ```
 
-Acceder a la dirección indicada por Vite, normalmente:
+Acceder a la dirección indicada por Vite:
 
 http://localhost:5173
-Para probar inicio usar--- Usuario:admin -----Contraseña:1234
 
+Para realizar pruebas de autenticación se deberán
+utilizar las cuentas de demostración configuradas
+localmente en el backend.
 
-## Repositorio complementario
+### 6. Comandos disponibles
 
-Backend del sistema:
+| Comando | Descripción |
+|---|---|
+| `npm ci` | Instalación reproducible de dependencias |
+| `npm run dev` | Iniciar el servidor de desarrollo |
+| `npm run lint` | Ejecutar el análisis estático de código |
+| `npm run build` | Validar TypeScript y compilar la aplicación |
+| `npm run preview` | Visualizar localmente la aplicación compilada |
+| `npm audit` | Auditar las dependencias instaladas |
+| `npm audit --omit=dev` | Auditar las dependencias de producción |
 
-https://github.com/josue-j-fernandez/Funeraria_backend
+### 7. Comprobar la versión compilada
+
+```bash
+npm run build
+npm run preview -- --port 5173 --strictPort
+```
+
+La aplicación compilada estará disponible en:
+
+http://localhost:5173
+
+Se utiliza el puerto 5173 para conservar la
+compatibilidad con la configuración CORS del backend.
+
+### 8. Control de versiones
+
+| Rama | Finalidad |
+|---|---|
+| `main` | Conservación del proyecto original |
+| `actualizacion` | Versión modernizada y base de desarrollo |
+| `modernizacion-frontend` | Historial de la modernización tecnológica |
 
 ## Consideraciones del prototipo
 

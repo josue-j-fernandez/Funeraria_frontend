@@ -1,40 +1,61 @@
 // src/api/axiosClient.ts
-import axios from 'axios';
- 
+import axios from "axios";
+
+const API_URL = import.meta.env.VITE_API_URL?.trim();
+const TOKEN_KEY = "jwtToken";
+
+if (!API_URL) {
+  throw new Error(
+    "La variable de entorno VITE_API_URL no está configurada."
+  );
+}
 
 const api = axios.create({
-  
-  baseURL: 'http://localhost:5000', 
+  baseURL: API_URL,
   headers: {
-    'Content-Type': 'application/json',
+    "Content-Type": "application/json",
   },
   withCredentials: true,
 });
 
-api.interceptors.request.use(config => {
-  const token = localStorage.getItem('jwtToken'); 
-  
-  if (token) {
-    config.headers.Authorization = `Bearer ${token}`;
-  }
-  return config;
-}, error => {
-  return Promise.reject(error);
-});
+// Interceptor de solicitudes
+api.interceptors.request.use(
+  (config) => {
+    const token = localStorage.getItem(TOKEN_KEY);
 
-// Interceptor de Respuestas
-api.interceptors.response.use(
-  response => response,
-  error => {
-
-    if (axios.isAxiosError(error) && error.response && error.response.status === 401) {
-      
-      console.warn("Token JWT expirado o inválido. Cerrando sesión...");
-      
-      localStorage.removeItem('jwtToken');
-      
-      window.location.href = '/login'; 
+    if (token) {
+      config.headers.Authorization = `Bearer ${token}`;
     }
+
+    return config;
+  },
+  (error) => Promise.reject(error)
+);
+
+// Interceptor de respuestas
+api.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    if (
+      axios.isAxiosError(error) &&
+      error.response?.status === 401
+    ) {
+      const isLoginRequest =
+        error.config?.url === "/users/login";
+
+      if (!isLoginRequest) {
+        console.warn(
+          "Sesión expirada o no autorizada. Cerrando sesión..."
+        );
+
+        localStorage.removeItem(TOKEN_KEY);
+
+        if (window.location.pathname !== "/login") {
+          window.location.href = "/login";
+        }
+      }
+    }
+
     return Promise.reject(error);
   }
 );

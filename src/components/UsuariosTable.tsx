@@ -35,23 +35,36 @@ const UsuariosTable: React.FC = () => {
 
   type FormFields = keyof typeof formData;
 
-  const fetchUsers = async () => {
-    setLoading(true);
-    setError(null);
-    try {
-      const data = await UserService.getAllUsers();
-      setUsuarios(data);
-    } catch (err: unknown) {
-      console.error("Error al obtener usuarios:", err);
-      setError("No se pudo conectar con el servidor o sesión expirada.");
-    } finally {
-      setLoading(false);
-    }
-  };
-    
-  useEffect(() => {
-    fetchUsers();
-  }, []); 
+    useEffect(() => {
+    let active = true;
+
+    const fetchUsers = async () => {
+      try {
+        const data = await UserService.getAllUsers();
+
+        if (active) {
+          setUsuarios(data);
+        }
+      } catch (err: unknown) {
+        if (active) {
+          console.error("Error al obtener usuarios:", err);
+          setError(
+            "No se pudo conectar con el servidor o sesión expirada."
+          );
+        }
+      } finally {
+        if (active) {
+          setLoading(false);
+        }
+      }
+    };
+
+    void fetchUsers();
+
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const openCreateModal = () => {
     setEditingUser(null);

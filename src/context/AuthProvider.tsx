@@ -1,50 +1,45 @@
-// src/context/AuthProvider.tsx (Versión FINAL)
-import React, { useState, useEffect, type ReactNode } from "react";
+// src/context/AuthProvider.tsx
+import React, { useState, type ReactNode } from "react";
 import { AuthContext } from "./AuthContext";
-import { AuthService } from '../services/authService'; // ⬅️ Importar el servicio
+import { AuthService } from "../services/authService";
 
 interface AuthProviderProps {
- children: ReactNode;
+  children: ReactNode;
 }
 
-const TOKEN_KEY = "jwtToken"; 
+const TOKEN_KEY = "jwtToken";
 
 export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
- const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [isAuthenticated, setIsAuthenticated] = useState<boolean>(
+    () => Boolean(localStorage.getItem(TOKEN_KEY))
+  );
 
- useEffect(() => {
-  // Usar la clave correcta
-  const token = localStorage.getItem(TOKEN_KEY); 
-  if (token) setIsAuthenticated(true);
- }, []);
+  const login = async (usuario: string, password: string) => {
+    try {
+      const data = await AuthService.login(usuario, password);
 
- const login = async (usuario: string, password: string) => {
-  try {
+      localStorage.setItem(TOKEN_KEY, data.token);
+      setIsAuthenticated(true);
 
-    const data = await AuthService.login(usuario, password);
-    
-    
-    localStorage.setItem(TOKEN_KEY, data.token); 
-  setIsAuthenticated(true);
-    return true;
-  } catch (error) {
-    // Si falla (credenciales incorrectas, error de red)
-    console.error("Fallo de autenticación en la API:", error);
-    localStorage.removeItem(TOKEN_KEY); 
+      return true;
+    } catch (error) {
+      console.error("Fallo de autenticación en la API:", error);
+
+      localStorage.removeItem(TOKEN_KEY);
+      setIsAuthenticated(false);
+
+      return false;
+    }
+  };
+
+  const logout = () => {
+    localStorage.removeItem(TOKEN_KEY);
     setIsAuthenticated(false);
-    return false;
-  }
- };
+  };
 
- const logout = () => {
-  // Usarcerrar sesión
-  localStorage.removeItem(TOKEN_KEY);
-  setIsAuthenticated(false);
- };
-
- return (
-  <AuthContext.Provider value={{ isAuthenticated, login, logout }}>
-   {children}
-  </AuthContext.Provider>
- );
+  return (
+    <AuthContext.Provider value={{ isAuthenticated, login, logout }}>
+      {children}
+    </AuthContext.Provider>
+  );
 };

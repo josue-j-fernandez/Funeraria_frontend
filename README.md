@@ -309,8 +309,14 @@ compatibilidad con la configuración CORS del backend.
 | `main` | Conservación del proyecto original |
 | `actualizacion` | Versión modernizada y base de desarrollo |
 | `modernizacion-frontend` | Historial de la modernización tecnológica |
+## Repositorio complementario
+
+Backend del sistema:
+
+https://github.com/josue-j-fernandez/Funeraria_backend
 
 ## Consideraciones del prototipo
+
 
 El presente repositorio corresponde a una etapa
 preliminar del Proyecto de Grado. Las funcionalidades

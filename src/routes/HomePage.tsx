@@ -47,7 +47,7 @@ const HomePage: React.FC = () => {
                 <div className="relative z-10 text-center text-gray-800 p-6 max-w-6xl w-full">
                     <h1 className="text-5xl md:text-7xl font-serif font-extrabold mb-4 tracking-wide text-white"
                         style={{ textShadow: '0 0 10px rgba(0,0,0,0.6)' }}>
-                        Funeraria Santo Sepulcro
+                        Funeraria San Martín
                     </h1>
                     
                     <p className="mb-10 text-xl md:text-2xl font-light italic text-gray-200">
@@ -125,7 +125,7 @@ const HomePage: React.FC = () => {
 
             {/* Footer */}
             <footer className="bg-[#f8f7f4] text-center p-6 text-gray-700 border-t border-gray-200">
-                <p>© {new Date().getFullYear()} Funeraria Santo Sepulcro. Derechos Reservados.</p>
+                <p>© {new Date().getFullYear()} Funeraria San Martín. Derechos Reservados.</p>
             </footer>
         </div>
     );

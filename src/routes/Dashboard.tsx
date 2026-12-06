@@ -30,7 +30,7 @@ const Dashboard: React.FC = () => {
             ☰
           </button>
 
-          <h1 className="text-xl font-serif tracking-wide">Funeraria Santo Sepulcro</h1>
+          <h1 className="text-xl font-serif tracking-wide">Funeraria San Martín</h1>
 
           <button
             onClick={handleLogout}

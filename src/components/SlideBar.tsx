@@ -66,7 +66,7 @@ const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
       </nav>
 
       <div className="absolute bottom-4 w-full text-center text-xs text-gray-500">
-        © 2025 Funeraria Santo Sepulcro
+        © {new Date().getFullYear()} Funeraria San Martín
       </div>
     </div>
   );

@@ -30,7 +30,7 @@ const Header: React.FC<HeaderProps> = ({ toggleSidebar }) => {
       )}
 
       <h1 className="text-2xl md:text-3xl font-serif font-extrabold tracking-wide">
-        Funeraria Santo Sepulcro
+        Funeraria San Martín
       </h1>
 
       {/* Botón dinámico */}
